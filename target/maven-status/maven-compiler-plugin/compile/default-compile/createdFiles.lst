@@ -1,0 +1,11 @@
+com/itsm/change/messaging/ChangeEventPublisher.class
+com/itsm/change/ItsmChangeServiceApplication.class
+com/itsm/change/domain/ChangeType.class
+com/itsm/change/domain/ChangeRecord$ChangeRecordBuilder.class
+com/itsm/change/service/ChangeService.class
+com/itsm/change/domain/ChangeRepository.class
+com/itsm/change/service/RiskScoringService.class
+com/itsm/change/domain/ChangeRecord.class
+com/itsm/change/service/RiskScoringService$1.class
+com/itsm/change/rest/ChangeController.class
+com/itsm/change/domain/ChangeStatus.class

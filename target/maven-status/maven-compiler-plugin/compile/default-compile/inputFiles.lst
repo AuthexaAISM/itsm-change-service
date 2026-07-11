@@ -1,0 +1,9 @@
+/Users/murarimirthipati/.gemini/antigravity/scratch/itsm-repos/itsm-change-service/src/main/java/com/itsm/change/domain/ChangeType.java
+/Users/murarimirthipati/.gemini/antigravity/scratch/itsm-repos/itsm-change-service/src/main/java/com/itsm/change/messaging/ChangeEventPublisher.java
+/Users/murarimirthipati/.gemini/antigravity/scratch/itsm-repos/itsm-change-service/src/main/java/com/itsm/change/domain/ChangeRecord.java
+/Users/murarimirthipati/.gemini/antigravity/scratch/itsm-repos/itsm-change-service/src/main/java/com/itsm/change/service/RiskScoringService.java
+/Users/murarimirthipati/.gemini/antigravity/scratch/itsm-repos/itsm-change-service/src/main/java/com/itsm/change/domain/ChangeStatus.java
+/Users/murarimirthipati/.gemini/antigravity/scratch/itsm-repos/itsm-change-service/src/main/java/com/itsm/change/ItsmChangeServiceApplication.java
+/Users/murarimirthipati/.gemini/antigravity/scratch/itsm-repos/itsm-change-service/src/main/java/com/itsm/change/service/ChangeService.java
+/Users/murarimirthipati/.gemini/antigravity/scratch/itsm-repos/itsm-change-service/src/main/java/com/itsm/change/domain/ChangeRepository.java
+/Users/murarimirthipati/.gemini/antigravity/scratch/itsm-repos/itsm-change-service/src/main/java/com/itsm/change/rest/ChangeController.java
