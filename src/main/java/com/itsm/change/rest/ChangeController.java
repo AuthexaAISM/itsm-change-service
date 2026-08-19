@@ -58,4 +58,20 @@ public class ChangeController {
             @PathVariable String id) {
         return ResponseEntity.ok(changeService.rejectChange(id, tenantId));
     }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<ChangeRecord> updateChange(
+            @PathVariable String tenantId,
+            @PathVariable String id,
+            @RequestBody ChangeRecord update) {
+        return ResponseEntity.ok(changeService.updateChange(id, tenantId, update));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteChange(
+            @PathVariable String tenantId,
+            @PathVariable String id) {
+        changeService.deleteChange(id, tenantId);
+        return ResponseEntity.noContent().build();
+    }
 }

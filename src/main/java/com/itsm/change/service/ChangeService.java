@@ -79,4 +79,31 @@ public class ChangeService {
         eventPublisher.publishAuditEvent(id, tenantId, "CHANGE_REJECTED", "cab_approver", Map.of("status", "CANCELLED"));
         return saved;
     }
+
+    @Transactional
+    public ChangeRecord updateChange(String id, String tenantId, ChangeRecord update) {
+        ChangeRecord record = getChange(id, tenantId)
+                .orElseThrow(() -> new RuntimeException("Change not found"));
+        if (update.getTitle() != null) record.setTitle(update.getTitle());
+        if (update.getDescription() != null) record.setDescription(update.getDescription());
+        if (update.getType() != null) record.setType(update.getType());
+        if (update.getImpactLevel() != null) record.setImpactLevel(update.getImpactLevel());
+        if (update.getUrgency() != null) record.setUrgency(update.getUrgency());
+        if (update.getRollbackPlan() != null) record.setRollbackPlan(update.getRollbackPlan());
+        if (update.getPlannedStart() != null) record.setPlannedStart(update.getPlannedStart());
+        if (update.getPlannedEnd() != null) record.setPlannedEnd(update.getPlannedEnd());
+        record.setRiskScore(riskScoringService.calculateRiskScore(record));
+        ChangeRecord saved = changeRepository.save(record);
+        eventPublisher.publishAuditEvent(id, tenantId, "CHANGE_UPDATED", "user", Map.of("status", record.getStatus().name()));
+        return saved;
+    }
+
+    @Transactional
+    public void deleteChange(String id, String tenantId) {
+        ChangeRecord record = getChange(id, tenantId)
+                .orElseThrow(() -> new RuntimeException("Change not found"));
+        changeRepository.delete(record);
+        eventPublisher.publishAuditEvent(id, tenantId, "CHANGE_DELETED", "user", Map.of());
+        log.info("[Change] Deleted change record id={} tenant={}", id, tenantId);
+    }
 }
